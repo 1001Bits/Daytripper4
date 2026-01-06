@@ -1,0 +1,592 @@
+Fallout 4 v1.2.72
+Buffout 4 v1.37.0 Mar 12 2025 22:11:48
+
+Unhandled exception "EXCEPTION_ACCESS_VIOLATION" at 0x7FF6674D46EB Fallout4VR.exe+12446EB	dec byte ptr [rbx+0x4858245C] |  CombatBehaviorChangeCoverDirection::Update(void)_12446EB)
+Exception Flags: 0x00000000
+Number of Parameters: 2
+Access Violation: Tried to write memory at 0x00004858245C
+
+	[Compatibility]
+		F4EE: false
+	[Debug]
+		Symcache: c:symcache
+		WaitForDebugger: false
+	[Fixes]
+		ActorIsHostileToActor: true
+		BGSAIWorldLocationRefRadiusNull: true
+		BSLightingShaderMaterialGlowmap: true
+		BackportedBA2Support: true
+		CellInit: true
+		CreateD3DAndSwapChain: true
+		EncounterZoneReset: true
+		EscapeFreeze: true
+		FixScriptPageAllocation: true
+		FixToggleScriptsCommand: true
+		FollowerStrayBullet: true
+		GreyMovies: true
+		InteriorNavCut: true
+		MagicEffectApplyEvent: true
+		MovementPlanner: true
+		PackageAllocateLocation: true
+		PipboyLightInvFix: true
+		SafeExit: true
+		TESObjectREFRGetEncounterZone: true
+		UnalignedLoad: true
+		UtilityShader: true
+		WorkBenchSwap: true
+	[Patches]
+		Achievements: true
+		BSMTAManager: true
+		BSPreCulledObjects: true
+		BSTextureStreamerLocalHeap: true
+		HavokMemorySystem: true
+		INISettingCollection: true
+		InputSwitch: false
+		MaxStdIO: 2048
+		MemoryManager: false
+		MemoryManagerDebug: false
+		ScaleformAllocator: true
+		SmallBlockAllocator: true
+		WorkshopMenu: true
+	[Tweaks]
+		MaxPapyrusOpsPerFrame: 1000
+	[Warnings]
+		CreateTexture2D: true
+		ImageSpaceAdapter: true
+
+SYSTEM SPECS:
+	OS: Microsoft Windows 11 Home Single Language v10.0.26100
+	CPU: GenuineIntel 12th Gen Intel(R) Core(TM) i7-12650H
+	GPU #1: Nvidia AD106M [GeForce RTX 4070 Max-Q / Mobile]
+	GPU #2: Nvidia AD106M [GeForce RTX 4070 Max-Q / Mobile]
+	GPU #3: Microsoft Basic Render Driver
+	PHYSICAL MEMORY: 10.75 GB/15.78 GB
+
+VR SPECS:
+	Model: Meta Quest 3
+	Manufacturer: Oculus
+	Tracking System: oculus
+	Hardware Revision: 23
+	Driver Version: 1.64.0
+	Render Model: generic_hmd
+	Additional Data: 
+	Expected Controller Type: oculus_touch
+	Controller Type: rift
+	Display Frequency: 119.99999
+	Wireless: false
+	Charging: true
+	Update Available: false
+
+PROBABLE CALL STACK:
+	[ 0] 0x7FF6674D46EB Fallout4VR.exe+12446EB	dec byte ptr [rbx+0x4858245C] |  CombatBehaviorChangeCoverDirection::Update(void)_12446EB -> 186907+0x88B	dec byte ptr [rbx+0x4858245C]
+	[ 1] 0x7FF6673D981F Fallout4VR.exe+114981F	jmp 0x00007FF6673D9824 |  CombatBehaviorThread::Update(void)_114981F -> 477005+0xAF	jmp 0x00007FF6673D9824
+	[ 2] 0x7FF6673D1658 Fallout4VR.exe+1141658	test al, al |  CombatBehaviorController::Update(void)_1141658 -> 397055+0xF8	test al, al
+	[ 3] 0x7FF666B2019B Fallout4VR.exe+089019B	mov rcx, rdi |  CombatController::Update(void)_89019B -> 1187571+0xEB	mov rcx, rdi
+	[ 4] 0x7FF6670E0516 Fallout4VR.exe+0E50516	jmp 0x00007FF6670E051D |  Actor::UpdateCombat(void)_E50516 -> 696609+0x176	jmp 0x00007FF6670E051D
+	[ 5] 0x7FF6673990D8 Fallout4VR.exe+11090D8	lea rcx, [rbx+0x20] |  CombatUpdateJob(void_*)_11090D8 -> 1562287+0x38	lea rcx, [rbx+0x20]
+	[ 6] 0x7FF667E60886 Fallout4VR.exe+1BD0886	mov ecx, [rbx+0x0C] |  BSJobs::JobListLocal::RunJobsInternal(uint,BSJobs::ThreadJobListState_&amp;,bool)_1BD0886 -> 329005+0xC6	mov ecx, [rbx+0x0C]
+	[ 7] 0x7FF667E60D92 Fallout4VR.exe+1BD0D92	mov r14d, eax |  BSJobs::JobThread::RunJob(void)_1BD0D92 -> 194800+0x202	mov r14d, eax
+	[ 8] 0x7FF667E638C7 Fallout4VR.exe+1BD38C7	movzx eax, byte ptr [rbx+0xA74] |  BSJobs::JobThread::ThreadProc(void)_1BD38C7 -> 96787+0x147	movzx eax, byte ptr [rbx+0xA74]
+	[ 9] 0x7FF667E2F94D Fallout4VR.exe+1B9F94D	mov rcx, [0x00007FF66BE4C6B8] |  BSThread::CallThreadProc(void)_1B9F94D -> 495709+0x2CD	mov rcx, [0x00007FF66BE4C6B8]
+	[10] 0x7FFA51A7E8D7   KERNEL32.DLL+002E8D7
+	[11] 0x7FFA52A68D9C      ntdll.dll+0008D9C
+
+REGISTERS:
+	RAX 0x7FF669BBE884     (void* -> Fallout4VR.exe+392E884	add [rax], al |  FUN_142caa2b8_392E884)
+	RCX 0x0                (size_t) [0]
+	RDX 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	RBX 0x0                (size_t) [0]
+	RSP 0xF7B488F900       (void*)
+	RBP 0x8F0              (size_t) [2288]
+	RSI 0x23F01511A80      (void*)
+	RDI 0x23F3CCDC6B4      (void*)
+	R8  0x23F3BDD8960      (void*)
+	R9  0xFFFFFF00         (size_t) [4294967040]
+	R10 0x7FF66BE4FF00     (void* -> Fallout4VR.exe+5BBFF00	shl byte ptr [rbx+rdi*1], 0x33 |  FUN_142caa2b8_5BBFF00)
+	R11 0xF7B488F948       (void*)
+	R12 0x0                (size_t) [0]
+	R13 0x8F0              (size_t) [2288]
+	R14 0x23F01512440      (char*) "q"
+	R15 0x0                (size_t) [0]
+
+STACK:
+	[RSP+0  ] 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	[RSP+8  ] 0x7FF600000000     (size_t) [140694538682368]
+	[RSP+10 ] 0x0                (size_t) [0]
+	[RSP+18 ] 0x0                (size_t) [0]
+	[RSP+20 ] 0x0                (size_t) [0]
+	[RSP+28 ] 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	[RSP+30 ] 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	[RSP+38 ] 0x23F00000000      (char*) "Actx "
+	[RSP+40 ] 0x23F347D1320      (void*)
+	[RSP+48 ] 0x7FF6673D981F     (void* -> Fallout4VR.exe+114981F	jmp 0x00007FF6673D9824 |  CombatBehaviorThread::Update(void)_114981F)
+	[RSP+50 ] 0x229357           (size_t) [2265943]
+	[RSP+58 ] 0x71               (size_t) [113]
+	[RSP+60 ] 0x0                (size_t) [0]
+	[RSP+68 ] 0x23F34035C68      (void*)
+	[RSP+70 ] 0x23F01512370      (void*)
+	[RSP+78 ] 0x7FF6673D1658     (void* -> Fallout4VR.exe+1141658	test al, al |  CombatBehaviorController::Update(void)_1141658)
+	[RSP+80 ] 0x23F34035C20      (void*)
+	[RSP+88 ] 0x23F34035C68      (void*)
+	[RSP+90 ] 0x23F347D1320      (void*)
+	[RSP+98 ] 0x7FF666B20032     (void* -> Fallout4VR.exe+0890032	test al, al |  CombatController::CheckShouldUpdate(void)_890032)
+	[RSP+A0 ] 0xBF800000         (size_t) [3212836864]
+	[RSP+A8 ] 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	[RSP+B0 ] 0x7FF668F0FFB8     (void* -> Fallout4VR.exe+2C7FFB8	adc al, 0xC2 |  hkbInternal::hks::execute&lt;0&gt;(hkbInternal::lua_State_*,hkbInternal::hksInstruction_*,int)_2C7FFB8)
+	[RSP+B8 ] 0x23F34035C68      (void*)
+	[RSP+C0 ] 0x7FF66BED0A14     (void* -> Fallout4VR.exe+5C40A14	add [rax], al |  FUN_142caa2b8_5C40A14)
+	[RSP+C8 ] 0x0                (size_t) [0]
+	[RSP+D0 ] 0x7FF66BED0A10     (void* -> Fallout4VR.exe+5C40A10	add [rax], al |  FUN_142caa2b8_5C40A10)
+	[RSP+D8 ] 0x7FF66BED0A18     (void* -> Fallout4VR.exe+5C40A18	add [rax], al |  FUN_142caa2b8_5C40A18)
+	[RSP+E0 ] 0x23F3BDD8990      (void*)
+	[RSP+E8 ] 0x7FF666B2019B     (void* -> Fallout4VR.exe+089019B	mov rcx, rdi |  CombatController::Update(void)_89019B)
+	[RSP+F0 ] 0x0                (size_t) [0]
+	[RSP+F8 ] 0x0                (size_t) [0]
+	[RSP+100] 0x23F3BDD8960      (void*)
+	[RSP+108] 0x0                (size_t) [0]
+	[RSP+110] 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	[RSP+118] 0x7FF600000000     (size_t) [140694538682368]
+	[RSP+120] 0x0                (size_t) [0]
+	[RSP+128] 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	[RSP+130] 0x23F01512440      (char*) "q"
+	[RSP+138] 0x23F3BDD8960      (void*)
+	[RSP+140] 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	[RSP+148] 0x7FF6670E0516     (void* -> Fallout4VR.exe+0E50516	jmp 0x00007FF6670E051D |  Actor::UpdateCombat(void)_E50516)
+	[RSP+150] 0x2                (size_t) [2]
+	[RSP+158] 0x500229357        (size_t) [21477102423]
+	[RSP+160] 0x0                (size_t) [0]
+	[RSP+168] 0x2                (size_t) [2]
+	[RSP+170] 0x23F22670DD0      (void*)
+	[RSP+178] 0x7FF6673990D8     (void* -> Fallout4VR.exe+11090D8	lea rcx, [rbx+0x20] |  CombatUpdateJob(void_*)_11090D8)
+	[RSP+180] 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	[RSP+188] 0x0                (size_t) [0]
+	[RSP+190] 0x0                (size_t) [0]
+	[RSP+198] 0x1                (size_t) [1]
+	[RSP+1A0] 0x23F9020DC80      (Actor*)
+		Object Reference: 
+		Flags: 0x00000008
+		FormID: 0xFF009FC7
+		FormType: kNPC_ (45)
+		File: "LondonWorldSpace.esm"
+		Flags: 0x00400409
+		FormID: 0x0732273B
+		FormType: kACHR (65)
+	[RSP+1A8] 0x0                (size_t) [0]
+	[RSP+1B0] 0x7FF66BED3480     (void* -> Fallout4VR.exe+5C43480	ror byte ptr [0x00007FF66E2C56ED], 0x01 |  FUN_142caa2b8_5C43480)
+	[RSP+1B8] 0x7FF667E60886     (void* -> Fallout4VR.exe+1BD0886	mov ecx, [rbx+0x0C] |  BSJobs::JobListLocal::RunJobsInternal(uint,BSJobs::ThreadJobListState_&amp;,bool)_1BD0886)
+	[RSP+1C0] 0x7FF600229357     (size_t) [140694540948311]
+	[RSP+1C8] 0x7FF66BED3430     (BSJobs::JobThread*)
+	[RSP+1D0] 0x7FF66BED3430     (BSJobs::JobThread*)
+	[RSP+1D8] 0x0                (size_t) [0]
+	[RSP+1E0] 0x0                (size_t) [0]
+	[RSP+1E8] 0x0                (size_t) [0]
+	[RSP+1F0] 0x7FF66BEE5D40     (void* -> Fallout4VR.exe+5C55D40	ror byte ptr [0x00007FF66E2D7FAD], 0x01 |  FUN_142caa2b8_5C55D40)
+	[RSP+1F8] 0x0                (size_t) [0]
+	[RSP+200] 0x7FF66BED3430     (BSJobs::JobThread*)
+	[RSP+208] 0x7FF667E60D92     (void* -> Fallout4VR.exe+1BD0D92	mov r14d, eax |  BSJobs::JobThread::RunJob(void)_1BD0D92)
+	[RSP+210] 0x0                (size_t) [0]
+	[RSP+218] 0x7FF66BED3430     (BSJobs::JobThread*)
+	[RSP+220] 0x0                (size_t) [0]
+	[RSP+228] 0x0                (size_t) [0]
+	[RSP+230] 0x0                (size_t) [0]
+	[RSP+238] 0x0                (size_t) [0]
+	[RSP+240] 0x0                (size_t) [0]
+	[RSP+248] 0x7FF667E638C7     (void* -> Fallout4VR.exe+1BD38C7	movzx eax, byte ptr [rbx+0xA74] |  BSJobs::JobThread::ThreadProc(void)_1BD38C7)
+	[RSP+250] 0x7FF66BED3430     (BSJobs::JobThread*)
+	[RSP+258] 0x0                (size_t) [0]
+	[RSP+260] 0x0                (size_t) [0]
+	[RSP+268] 0x0                (size_t) [0]
+	[RSP+270] 0x7FF66BED3430     (BSJobs::JobThread*)
+	[RSP+278] 0x7FF667E2F94D     (void* -> Fallout4VR.exe+1B9F94D	mov rcx, [0x00007FF66BE4C6B8] |  BSThread::CallThreadProc(void)_1B9F94D)
+	[RSP+280] 0x4BFC             (size_t) [19452]
+	[RSP+288] 0xF7B488FBA0       (void*)
+	[RSP+290] 0x23F2266EE70      (void*)
+	[RSP+298] 0x0                (size_t) [0]
+	[RSP+2A0] 0x7FF66BED3430     (BSJobs::JobThread*)
+	[RSP+2A8] 0x0                (size_t) [0]
+	[RSP+2B0] 0x0                (size_t) [0]
+	[RSP+2B8] 0x7FFA51A7E8D7     (void* -> KERNEL32.DLL+002E8D7	mov ecx, eax)
+	[RSP+2C0] 0x0                (size_t) [0]
+	[RSP+2C8] 0x0                (size_t) [0]
+	[RSP+2D0] 0x0                (size_t) [0]
+	[RSP+2D8] 0x0                (size_t) [0]
+	[RSP+2E0] 0x0                (size_t) [0]
+	[RSP+2E8] 0x7FFA52A68D9C     (void* -> ntdll.dll+0008D9C	jmp 0x00007FFA52A68DC6)
+	[RSP+2F0] 0x0                (size_t) [0]
+	[RSP+2F8] 0x0                (size_t) [0]
+	[RSP+300] 0x4F0FFFFFB30      (size_t) [5433133628208]
+	[RSP+308] 0x4D0FFFFFB30      (size_t) [5295694674736]
+	[RSP+310] 0x21               (size_t) [33]
+	[RSP+318] 0x7FFA504B9D90     (void* -> KERNELBASE.dll+0119D90	mov [rsp+0x10], rbx)
+	[RSP+320] 0xF7B488EA40       (void*)
+	[RSP+328] 0xF7B488EA40       (void*)
+	[RSP+330] 0x0                (size_t) [0]
+	[RSP+338] 0x0                (size_t) [0]
+	[RSP+340] 0x0                (size_t) [0]
+	[RSP+348] 0x0                (size_t) [0]
+	[RSP+350] 0x0                (size_t) [0]
+	[RSP+358] 0x0                (size_t) [0]
+	[RSP+360] 0x0                (size_t) [0]
+	[RSP+368] 0x0                (size_t) [0]
+	[RSP+370] 0x0                (size_t) [0]
+	[RSP+378] 0x0                (size_t) [0]
+	[RSP+380] 0x0                (size_t) [0]
+	[RSP+388] 0x0                (size_t) [0]
+	[RSP+390] 0x0                (size_t) [0]
+	[RSP+398] 0x0                (size_t) [0]
+	[RSP+3A0] 0x0                (size_t) [0]
+	[RSP+3A8] 0x0                (size_t) [0]
+	[RSP+3B0] 0x0                (size_t) [0]
+	[RSP+3B8] 0x0                (size_t) [0]
+	[RSP+3C0] 0x0                (size_t) [0]
+	[RSP+3C8] 0x0                (size_t) [0]
+	[RSP+3D0] 0x0                (size_t) [0]
+	[RSP+3D8] 0x0                (size_t) [0]
+	[RSP+3E0] 0x0                (size_t) [0]
+	[RSP+3E8] 0x0                (size_t) [0]
+	[RSP+3F0] 0x0                (size_t) [0]
+	[RSP+3F8] 0x0                (size_t) [0]
+	[RSP+400] 0x0                (size_t) [0]
+	[RSP+408] 0x0                (size_t) [0]
+	[RSP+410] 0x0                (size_t) [0]
+	[RSP+418] 0x0                (size_t) [0]
+	[RSP+420] 0x0                (size_t) [0]
+	[RSP+428] 0x0                (size_t) [0]
+	[RSP+430] 0x0                (size_t) [0]
+	[RSP+438] 0x0                (size_t) [0]
+	[RSP+440] 0x0                (size_t) [0]
+	[RSP+448] 0x0                (size_t) [0]
+	[RSP+450] 0x0                (size_t) [0]
+	[RSP+458] 0x0                (size_t) [0]
+	[RSP+460] 0x0                (size_t) [0]
+	[RSP+468] 0x0                (size_t) [0]
+	[RSP+470] 0x0                (size_t) [0]
+	[RSP+478] 0x0                (size_t) [0]
+	[RSP+480] 0x0                (size_t) [0]
+	[RSP+488] 0x0                (size_t) [0]
+	[RSP+490] 0x0                (size_t) [0]
+	[RSP+498] 0x0                (size_t) [0]
+	[RSP+4A0] 0x0                (size_t) [0]
+	[RSP+4A8] 0x0                (size_t) [0]
+	[RSP+4B0] 0x0                (size_t) [0]
+	[RSP+4B8] 0x0                (size_t) [0]
+	[RSP+4C0] 0x0                (size_t) [0]
+	[RSP+4C8] 0x0                (size_t) [0]
+	[RSP+4D0] 0x0                (size_t) [0]
+	[RSP+4D8] 0x0                (size_t) [0]
+	[RSP+4E0] 0x0                (size_t) [0]
+	[RSP+4E8] 0x0                (size_t) [0]
+	[RSP+4F0] 0x0                (size_t) [0]
+	[RSP+4F8] 0x0                (size_t) [0]
+	[RSP+500] 0x0                (size_t) [0]
+	[RSP+508] 0x0                (size_t) [0]
+	[RSP+510] 0x0                (size_t) [0]
+	[RSP+518] 0x0                (size_t) [0]
+	[RSP+520] 0x0                (size_t) [0]
+	[RSP+528] 0x0                (size_t) [0]
+	[RSP+530] 0x0                (size_t) [0]
+	[RSP+538] 0x0                (size_t) [0]
+	[RSP+540] 0x0                (size_t) [0]
+	[RSP+548] 0x0                (size_t) [0]
+	[RSP+550] 0x0                (size_t) [0]
+	[RSP+558] 0x0                (size_t) [0]
+	[RSP+560] 0x0                (size_t) [0]
+	[RSP+568] 0x0                (size_t) [0]
+	[RSP+570] 0x0                (size_t) [0]
+	[RSP+578] 0x0                (size_t) [0]
+	[RSP+580] 0x0                (size_t) [0]
+	[RSP+588] 0x0                (size_t) [0]
+	[RSP+590] 0x0                (size_t) [0]
+	[RSP+598] 0x0                (size_t) [0]
+	[RSP+5A0] 0x0                (size_t) [0]
+	[RSP+5A8] 0x0                (size_t) [0]
+	[RSP+5B0] 0x0                (size_t) [0]
+	[RSP+5B8] 0x0                (size_t) [0]
+	[RSP+5C0] 0x0                (size_t) [0]
+	[RSP+5C8] 0x0                (size_t) [0]
+	[RSP+5D0] 0x0                (size_t) [0]
+	[RSP+5D8] 0x0                (size_t) [0]
+	[RSP+5E0] 0x0                (size_t) [0]
+	[RSP+5E8] 0x0                (size_t) [0]
+	[RSP+5F0] 0x0                (size_t) [0]
+	[RSP+5F8] 0x0                (size_t) [0]
+	[RSP+600] 0x0                (size_t) [0]
+	[RSP+608] 0x0                (size_t) [0]
+	[RSP+610] 0x0                (size_t) [0]
+	[RSP+618] 0x0                (size_t) [0]
+	[RSP+620] 0x0                (size_t) [0]
+	[RSP+628] 0x0                (size_t) [0]
+	[RSP+630] 0x0                (size_t) [0]
+	[RSP+638] 0x0                (size_t) [0]
+	[RSP+640] 0x0                (size_t) [0]
+	[RSP+648] 0x0                (size_t) [0]
+	[RSP+650] 0x0                (size_t) [0]
+	[RSP+658] 0x0                (size_t) [0]
+	[RSP+660] 0x0                (size_t) [0]
+	[RSP+668] 0x0                (size_t) [0]
+	[RSP+670] 0x0                (size_t) [0]
+	[RSP+678] 0x0                (size_t) [0]
+	[RSP+680] 0x0                (size_t) [0]
+	[RSP+688] 0x0                (size_t) [0]
+	[RSP+690] 0x0                (size_t) [0]
+	[RSP+698] 0x0                (size_t) [0]
+	[RSP+6A0] 0x0                (size_t) [0]
+	[RSP+6A8] 0x0                (size_t) [0]
+	[RSP+6B0] 0x0                (size_t) [0]
+	[RSP+6B8] 0x0                (size_t) [0]
+	[RSP+6C0] 0x0                (size_t) [0]
+	[RSP+6C8] 0x0                (size_t) [0]
+	[RSP+6D0] 0x0                (size_t) [0]
+	[RSP+6D8] 0x0                (size_t) [0]
+	[RSP+6E0] 0x0                (size_t) [0]
+	[RSP+6E8] 0x0                (size_t) [0]
+	[RSP+6F0] 0x0                (size_t) [0]
+	[RSP+6F8] 0x0                (size_t) [0]
+
+MODULES:
+	XINPUT1_3.dll                  0x000000400000
+	X3DAudio1_7.dll                0x000066A70000
+	Buffout4.dll                   0x023F00010000
+	NSI.dll                        0x023F7CD20000
+	Fallout4VR.exe                 0x7FF666290000
+	PrivateProfileRedirector.dll   0x7FF92D6A0000
+	steam_api64.dll                0x7FF92DC70000
+	f4sevr_1_2_72.dll              0x7FF9374D0000
+	dxgi.dll                       0x7FF9375B0000
+	MSVCR110.dll                   0x7FF937650000
+	MSVCP110.dll                   0x7FF93E840000
+	bink2w64.dll                   0x7FF93F8D0000
+	openvr_api.dll                 0x7FF93FF40000
+	FRIK.dll                       0x7FF940330000
+	F4VRComfortSwim.dll            0x7FF9405E0000
+	XAudio2_7.dll                  0x7FF940D80000
+	AcGenral.DLL                   0x7FF94AD30000
+	vrclient_x64.dll               0x7FF98DDF0000
+	f4sevr_steam_loader.dll        0x7FF9A3A00000
+	MSVCP140_ATOMIC_WAIT.dll       0x7FF9A40A0000
+	XDI VR.dll                     0x7FF9A56E0000
+	mcm_vr.dll                     0x7FF9A58F0000
+	ResampleDmo.DLL                0x7FF9B4310000
+	DSOUND.DLL                     0x7FF9B43D0000
+	OPENGL32.dll                   0x7FF9B7D70000
+	usvfs_x64.dll                  0x7FF9C8950000
+	GLU32.dll                      0x7FF9CBF90000
+	nvppex.dll                     0x7FF9D96D0000
+	msdmo.dll                      0x7FF9DF250000
+	nvspcap64.dll                  0x7FF9FDA30000
+	PRKF.dll                       0x7FFA01500000
+	HighFPSPhysicsFixVR.dll        0x7FFA01580000
+	ConsoleUtilF4VR.dll            0x7FFA0FDE0000
+	CONCRT140.dll                  0x7FFA10F60000
+	vcheck_patcher.dll             0x7FFA1A5F0000
+	winmmbase.dll                  0x7FFA1AFD0000
+	ondemandconnroutehelper.dll    0x7FFA21860000
+	VCRUNTIME140.dll               0x7FFA25590000
+	MSVCP140.dll                   0x7FFA255B0000
+	ncryptsslp.dll                 0x7FFA258F0000
+	WINSPOOL.DRV                   0x7FFA2BCF0000
+	VCRUNTIME140_1.dll             0x7FFA2C090000
+	OLEACC.dll                     0x7FFA2CC70000
+	iertutil.dll                   0x7FFA2D320000
+	srvcli.dll                     0x7FFA2DCD0000
+	MPR.dll                        0x7FFA2DDE0000
+	urlmon.dll                     0x7FFA2DE40000
+	WININET.dll                    0x7FFA308D0000
+	COMCTL32.dll                   0x7FFA32DA0000
+	Windows.UI.dll                 0x7FFA34F90000
+	nvapi64.dll                    0x7FFA35830000
+	textinputframework.dll         0x7FFA361D0000
+	AUDIOSES.DLL                   0x7FFA382B0000
+	MSIMG32.dll                    0x7FFA38D20000
+	nvwgf2umx.dll                  0x7FFA38DC0000
+	MMDevApi.dll                   0x7FFA3F000000
+	NvMemMapStoragex.dll           0x7FFA3F840000
+	WINMM.dll                      0x7FFA3FAC0000
+	nvgpucomp64.dll                0x7FFA41300000
+	rasadhlp.dll                   0x7FFA45D70000
+	WINHTTP.dll                    0x7FFA462E0000
+	drvstore.dll                   0x7FFA46530000
+	cryptnet.dll                   0x7FFA466F0000
+	dhcpcsvc.DLL                   0x7FFA46730000
+	VERSION.dll                    0x7FFA48F00000
+	nvldumdx.dll                   0x7FFA48F10000
+	fwpuclnt.dll                   0x7FFA491C0000
+	SilentProtagonistVR.dll        0x7FFA49260000
+	CoreUIComponents.dll           0x7FFA494D0000
+	directxdatabasehelper.dll      0x7FFA49BA0000
+	WINNSI.DLL                     0x7FFA4A140000
+	Microsoft.Internal.WarpPal.dll 0x7FFA4B2D0000
+	dcomp.dll                      0x7FFA4B3F0000
+	CoreMessaging.dll              0x7FFA4BA60000
+	WTSAPI32.dll                   0x7FFA4BD20000
+	apphelp.dll                    0x7FFA4BD50000
+	tdh.dll                        0x7FFA4BE30000
+	UxTheme.dll                    0x7FFA4BFD0000
+	dwmapi.dll                     0x7FFA4C0D0000
+	resourcepolicyclient.dll       0x7FFA4C440000
+	dxcore.dll                     0x7FFA4C5F0000
+	dbghelp.dll                    0x7FFA4D040000
+	avrt.dll                       0x7FFA4D290000
+	d3d11.dll                      0x7FFA4D2A0000
+	dxgi.dll                       0x7FFA4D530000
+	windows.storage.dll            0x7FFA4D820000
+	netutils.dll                   0x7FFA4E360000
+	IPHLPAPI.DLL                   0x7FFA4E400000
+	DNSAPI.dll                     0x7FFA4E4A0000
+	schannel.DLL                   0x7FFA4E800000
+	rsaenh.dll                     0x7FFA4E930000
+	kernel.appcore.dll             0x7FFA4E9D0000
+	ntmarta.dll                    0x7FFA4EAF0000
+	SspiCli.dll                    0x7FFA4EC70000
+	mswsock.dll                    0x7FFA4EF50000
+	USERENV.dll                    0x7FFA4EFF0000
+	CRYPTSP.dll                    0x7FFA4F1F0000
+	cryptbase.dll                  0x7FFA4F210000
+	msasn1.dll                     0x7FFA4F260000
+	wldp.dll                       0x7FFA4F2D0000
+	NTASN1.dll                     0x7FFA4F3C0000
+	ncrypt.dll                     0x7FFA4F410000
+	devobj.dll                     0x7FFA4F7C0000
+	cfgmgr32.dll                   0x7FFA4F7F0000
+	DPAPI.DLL                      0x7FFA4F870000
+	UMPDC.dll                      0x7FFA4F8A0000
+	powrprof.dll                   0x7FFA4F8C0000
+	bcrypt.dll                     0x7FFA4FAE0000
+	profapi.dll                    0x7FFA4FB10000
+	bcryptPrimitives.dll           0x7FFA4FBF0000
+	msvcp_win.dll                  0x7FFA4FC90000
+	wintypes.dll                   0x7FFA4FD40000
+	CRYPT32.dll                    0x7FFA4FEB0000
+	win32u.dll                     0x7FFA50030000
+	gdi32full.dll                  0x7FFA50120000
+	ucrtbase.dll                   0x7FFA50250000
+	KERNELBASE.dll                 0x7FFA503A0000
+	wintrust.dll                   0x7FFA507A0000
+	SETUPAPI.dll                   0x7FFA50830000
+	RPCRT4.dll                     0x7FFA50CC0000
+	WS2_32.dll                     0x7FFA50DE0000
+	GDI32.dll                      0x7FFA50E60000
+	SHELL32.dll                    0x7FFA50E90000
+	sechost.dll                    0x7FFA518A0000
+	clbcatq.dll                    0x7FFA51970000
+	KERNEL32.DLL                   0x7FFA51A50000
+	USER32.dll                     0x7FFA51B70000
+	combase.dll                    0x7FFA51DC0000
+	COMDLG32.dll                   0x7FFA52140000
+	imagehlp.dll                   0x7FFA52240000
+	shcore.dll                     0x7FFA52270000
+	ole32.dll                      0x7FFA52370000
+	SHLWAPI.dll                    0x7FFA52510000
+	MSCTF.dll                      0x7FFA52580000
+	IMM32.DLL                      0x7FFA526F0000
+	msvcrt.dll                     0x7FFA52730000
+	advapi32.dll                   0x7FFA527E0000
+	OLEAUT32.dll                   0x7FFA528A0000
+	PSAPI.DLL                      0x7FFA52A10000
+	ntdll.dll                      0x7FFA52A60000
+
+F4SE PLUGINS:
+	Buffout4.dll v1.37
+	ConsoleUtilF4VR.dll v1.0.1
+	F4VRComfortSwim.dll v0.3
+	FRIK.dll
+	HighFPSPhysicsFixVR.dll
+	mcm_vr.dll
+	PrivateProfileRedirector.dll
+	PRKF.dll
+	SilentProtagonistVR.dll
+	vcheck_patcher.dll
+	XDI VR.dll
+
+PLUGINS:
+	Light: 0	Regular: 18	Total: 18
+	[00]Fallout4.esm
+	[01]DLCCoast.esm
+	[02]DLCNukaWorld.esm
+	[03]DLCRobot.esm
+	[04]DLCworkshop01.esm
+	[05]DLCworkshop02.esm
+	[06]DLCworkshop03.esm
+	[07]LondonWorldSpace.esm
+	[08]XDI.esm
+	[FF]Fallout4_VR.esm
+	[09]LondonWorldSpace-DLCBlock.esp
+	[0A]FRIK.esp
+	[FF]Fallout London VR shadows - markers.esp
+	[FF]ManualReload.esp
+	[FF]Fallout London VR 0.97.esp
+	[0B]Fallout London VR.esp
+	[0C]iniVR.esp
+	[0D]Fallout4_VR.esm

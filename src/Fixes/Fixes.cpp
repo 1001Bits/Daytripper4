@@ -1,0 +1,49 @@
+#include "PCH.h"
+
+#include "Settings.h"
+#include "BookMenuText.h"
+#include "CombatBehaviorCoverDirection.h"
+#include "DlcPreCulling.h"
+#include "NiExtraDataTyping.h"
+#include "ProjectileDownwardAiming.h"
+#include "RobotModMenu.h"
+#include "WetnessMaterialSsr.h"
+#include "Fixes.h"
+
+using namespace REL;
+
+
+namespace Fixes
+{
+    void OnModuleLoad()
+    {
+        if (Module::IsVR() && *Settings::BookMenuText)
+            BookMenuText::Install();
+        if (Module::IsVR() && *Settings::CombatBehaviorCoverDirection)
+            CombatBehaviorCoverDirection::Install();
+        if (Module::IsVR() && *Settings::DlcPreCulling)
+            DlcPreCulling::Install();
+        if (Module::IsVR() && *Settings::NiExtraDataTyping)
+            NiExtraDataTyping::Install();
+        if (*Settings::ProjectileDownwardAiming)
+            ProjectileDownwardAiming::Install();
+        if (Module::IsVR() && *Settings::RobotModMenu)
+            RobotModMenu::Install();
+        if (Module::IsVR() && *Settings::WetnessMaterialSsr)
+            WetnessMaterialSsr::Install();
+    }
+
+    void OnGameDataReady()
+    {
+        // Repair after other plugins may have modified code
+        if (Module::IsVR() && *Settings::CombatBehaviorCoverDirection)
+            CombatBehaviorCoverDirection::OnUpdate();
+    }
+
+    void OnPostLoadGame()
+    {
+        // Additional repair after game load in case of late corruption
+        if (Module::IsVR() && *Settings::CombatBehaviorCoverDirection)
+            CombatBehaviorCoverDirection::OnUpdate();
+    }
+}
